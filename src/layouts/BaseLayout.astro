@@ -22,12 +22,16 @@ const path = (value) => withSiteBase(value, base);
     <title>{title}</title>
     <script is:inline>
       (() => {
+        // 页面绘制前定主题。存过就用存的；没存过跟随系统的暗色偏好。
+        let saved = null;
         try {
-          const saved = localStorage.getItem('algebrica-theme');
-          if (saved === 'black') document.documentElement.dataset.theme = 'black';
+          saved = localStorage.getItem('algebrica-theme');
         } catch (_) {
           // Storage can be unavailable in local file previews.
         }
+        const black = saved === 'black'
+          || (saved !== 'white' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (black) document.documentElement.dataset.theme = 'black';
       })();
     </script>
   </head>
@@ -95,6 +99,12 @@ const path = (value) => withSiteBase(value, base);
         }
 
         setTheme(root.dataset.theme, false);
+        // 没手选过主题的读者跟随系统：系统切换时页面同步换。手选过（有存值）就不再跟。
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+          let saved = null;
+          try { saved = localStorage.getItem('algebrica-theme'); } catch (_) {}
+          if (saved !== 'black' && saved !== 'white') setTheme(event.matches ? 'black' : 'white', false);
+        });
         buttons.forEach((button) => {
           button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
         });

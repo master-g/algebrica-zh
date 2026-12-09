@@ -31,7 +31,7 @@
   --canvas: #faf9f5;
   --paper: #faf9f5;
   --ink: #141413;
-  --body: #3d3d3a;
+  --body: #2b2b28;
   --muted: #6c6a64;
   --hairline: #e6dfd8;
   --hairline-dark: #c8bfb3;
@@ -148,9 +148,7 @@ summary {
 .site-brand__tagline {
   margin-top: 3px;
   color: var(--muted);
-  font: 600 9px/1 var(--font-mono);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font: 600 12px/1 var(--font-sans);
 }
 
 .site-nav {
@@ -183,7 +181,7 @@ summary {
   padding: 0 8px;
   color: var(--muted);
   background: transparent;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .theme-switch button[aria-pressed="true"] {
@@ -223,15 +221,13 @@ summary {
   border-top: 1px solid var(--hairline);
   color: var(--muted);
   background: var(--paper);
-  font: 500 10px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--font-sans);
 }
 
 .page-kicker {
   display: block;
   color: var(--muted);
-  font: 600 10px/1.2 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 12px/1.2 var(--font-sans);
 }
 
 .breadcrumbs {
@@ -240,9 +236,7 @@ summary {
   gap: 8px;
   margin-bottom: 38px;
   color: var(--muted);
-  font: 600 10px/1.5 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 600 12px/1.5 var(--font-sans);
 }
 
 .breadcrumbs a {
@@ -342,7 +336,7 @@ summary {
 .search-untranslated {
   margin-left: 8px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* Home */
@@ -379,7 +373,7 @@ summary {
   gap: 32px;
   margin-top: 36px;
   color: var(--muted);
-  font: 500 11px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--font-sans);
 }
 
 .home-hero__stats strong {
@@ -417,7 +411,7 @@ summary {
 .section-index__number,
 .section-index__entries > li > span {
   color: var(--muted);
-  font: 500 10px/1.7 var(--font-mono);
+  font: 500 12px/1.7 var(--font-mono);
 }
 
 .section-index__group h3 {
@@ -439,10 +433,12 @@ summary {
   font: 400 13px/1.7 var(--font-serif);
 }
 
+/* `columns: 300px 2` 读作「最多 2 列，每列不小于 300px」：分左右两部分的版式下列表宽度随
+   视口大幅变化（1280 视口 677，920 视口只剩 452，写死 2 列时链接仅 155px）。 */
 .section-index__entries {
   margin: 0;
   padding: 0;
-  columns: 2;
+  columns: 300px 2;
   column-gap: 42px;
   list-style: none;
 }
@@ -450,7 +446,7 @@ summary {
 .section-index__entries li {
   min-height: 38px;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 8px;
   break-inside: avoid;
@@ -470,7 +466,7 @@ summary {
 
 .section-index__entries small {
   color: var(--muted);
-  font: 500 9px/1 var(--font-mono);
+  font: 500 12px/1 var(--font-sans);
 }
 
 /* Category */
@@ -529,10 +525,14 @@ summary {
   text-decoration: underline;
 }
 
-.chapter-list span,
+.chapter-list span {
+  color: var(--muted);
+  font: 500 12px/1 var(--font-mono);
+}
+
 .chapter-list small {
   color: var(--muted);
-  font: 500 10px/1 var(--font-mono);
+  font: 500 12px/1 var(--font-sans);
 }
 
 .chapter-list strong {
@@ -567,7 +567,7 @@ summary {
   flex-direction: column;
   gap: 4px;
   color: var(--muted);
-  font: 500 10px/1.6 var(--font-mono);
+  font: 500 12px/1.6 var(--font-sans);
 }
 
 .article-meta strong {
@@ -650,8 +650,7 @@ summary {
   display: block;
   margin-bottom: 8px;
   color: var(--ink);
-  font: 600 9px/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 600 12px/1 var(--font-sans);
 }
 
 .article-section .article-outline {
@@ -668,8 +667,7 @@ summary {
   display: block;
   margin-bottom: 6px;
   color: var(--ink);
-  font: 600 9px/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 600 12px/1 var(--font-sans);
 }
 
 .article-section .article-outline ol {
@@ -691,6 +689,13 @@ summary {
 .article-section ol {
   margin: 0 0 26px;
   padding-left: 1.45em;
+}
+
+/* 默认的 inset 双线在正文里过重。 */
+.article-section hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
 }
 
 .article-section li {
@@ -737,11 +742,6 @@ html[data-theme="black"] .article-section img {
   text-align: center;
 }
 
-.article-section p.standalone-math > mjx-container {
-  display: block;
-  text-align: center;
-}
-
 .article-section mjx-container[display="true"],
 .article-section p.standalone-math > mjx-container {
   max-width: 100%;
@@ -749,13 +749,28 @@ html[data-theme="black"] .article-section img {
   overflow-y: hidden;
 }
 
+/* 行内公式可横向滚动，手机上容纳宽公式。滚动盒的基线固定在底边，SVG 自带的
+   vertical-align 会失效；改由容器按 SVG 原来的下沉量（--mjx-va，见
+   rehype-mark-standalone-math）对齐，SVG 改成块级，让容器底边正好是 SVG 底边。 */
 .article-section p > mjx-container:not([display="true"]),
 .article-section li > mjx-container:not([display="true"]) {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  vertical-align: middle;
+  vertical-align: var(--mjx-va, middle);
+}
+
+.article-section p > mjx-container:not([display="true"]) > svg,
+.article-section li > mjx-container:not([display="true"]) > svg {
+  display: block;
+}
+
+/* 必须写在上面的行内规则之后：两者特异性相同，写在前面会被 inline-block 覆盖，
+   单独成段的公式就会靠左而不是居中。 */
+.article-section p.standalone-math > mjx-container {
+  display: block;
+  text-align: center;
 }
 
 /* MathJax sizes its SVG in ex; pin the ex to the Chinese serif so swapping the
@@ -964,7 +979,7 @@ mjx-container {
   padding: 20px 0;
   border-top: 1px solid var(--hairline);
   color: var(--muted);
-  font: 500 10px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--font-sans);
 }
 
 .static-page__header {
@@ -1001,7 +1016,7 @@ mjx-container {
 
 .article-graph__header > strong {
   color: var(--muted);
-  font: 600 10px/1.5 var(--font-mono);
+  font: 600 12px/1.5 var(--font-sans);
 }
 
 .article-graph__layout {
@@ -1066,9 +1081,7 @@ mjx-container {
   display: block;
   margin-bottom: 24px;
   color: var(--muted);
-  font: 600 10px/1.2 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 12px/1.2 var(--font-sans);
 }
 
 .article-graph__meta > strong {
@@ -1076,7 +1089,7 @@ mjx-container {
   padding: 3px 10px;
   border: 1px solid var(--hairline);
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .article-graph__meta > p {
@@ -1120,7 +1133,7 @@ mjx-container {
 
 .article-graph__meta dt {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .article-graph__meta dd {
@@ -1164,6 +1177,15 @@ mjx-container {
     border-left: 0;
     background: transparent;
     font-size: 13px;
+  }
+}
+
+/* 章节组的左右两部分（说明 + 词条）在 1200 以下放不下两列词条，堆叠后列表拿到
+   全宽。早先挂在 900 上：920 视口两列各挤到 155px，缩到 900 反而变宽。 */
+@media (max-width: 1199.98px) {
+  .section-index__group {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
@@ -1233,11 +1255,6 @@ mjx-container {
   .article-header {
     grid-template-columns: minmax(0, 1fr) 190px;
     gap: 36px;
-  }
-
-  .section-index__group {
-    grid-template-columns: 1fr;
-    gap: 24px;
   }
 
 }
@@ -1369,13 +1386,31 @@ mjx-container {
 }
 
 @media print {
-  :root {
+  /* 打印永远用白纸深字。黑色主题选择器的特异性高于 :root，只重置 :root 会被它
+     压回暗色主题的文字颜色；两个选择器都列上，再把黑色主题改写过的每个 token 都重置一遍。 */
+  :root,
+  html[data-theme="black"] {
     --canvas: #fff;
     --paper: #fff;
     --ink: #000;
     --body: #111;
+    --muted: #6c6a64;
+    --hairline: #e6dfd8;
+    --hairline-dark: #c8bfb3;
+    --note: #f5f0e8;
+    --accent: #a9583e;
+    color-scheme: light;
   }
 
+  html[data-theme="black"] .article-section img {
+    filter: none;
+  }
+
+  .article-section .article-outline {
+    display: none;
+  }
+
+  .skip-link,
   .site-header,
   .site-footer,
   .chapter-nav {

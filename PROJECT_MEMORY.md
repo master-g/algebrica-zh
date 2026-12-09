@@ -13,6 +13,11 @@
 - [2026-10-14] 改 Markdown 管线（astro.config 或 _render-page 的插件）后必须 npm run build -- --force：内容层按文件摘要缓存渲染结果，未改动的文章会沿用旧 HTML，普通构建看不出插件是否生效
 - [2026-10-14] Astro 在自定义 rehype 插件之后才给标题加 id，且保留已有 id；rehype-article-outline 用 github-slugger 按同一规则先行赋 id，大纲链接才能拿到 href
 - [2026-10-14] 字体按 tufte-reader 拆成拉丁 STIX Two Text + 中文 Noto Serif SC；STIX 用上游 WOFF2 原样分发、不子集：OFL 保留名是 TM Math，不禁止子集沿用原名，但 STIX Fonts 是 IEEE 商标，保守起见不修改；公式容器钉在 Noto 上，否则 ex 随拉丁字体变、公式整体缩小约 8%
+- [2026-10-14] 正文字号保持 17px/1.95，用户决定不照 tufte-reader 改 20px/1.75（会同比放大全部公式）
+- [2026-12-09] 行内公式外层是 overflow-x 滚动的 inline-block，滚动盒基线固定在底边，SVG 自带 vertical-align 失效（实测全部低 3.5–3.8px）；rehype-mark-standalone-math 把偏移抄到容器 --mjx-va，CSS 据此对齐，残差 ≤1px
+- [2026-12-09] 样式可参照 ~/Documents/ObsidianVaults/Main/site（2026-08-15 从本仓分出）；它的修复多为自身三栏、代码块、mermaid 而做，已搬打印、hr、目录列数、12px 标签、主题跟随系统；暂缓（本仓未触发）：strong/em 内公式、导语成节、菜单面板限高
+- [2026-12-09] 字体覆盖门禁（visual-contracts）连 src 下注释里的汉字也扫，注释用了子集外的字会失败；改写注释即可，不必为注释扩子集
+- [2026-10-14] CI 冒烟曾在 2026-10-08 因 astro dev 堆内存耗尽失败（81d44d7 未部署）；加公式字形去重后 38510726341 通过，内容再增长若复发，给工作流加 NODE_OPTIONS=--max-old-space-size
 
 - [2026-10-03] CI 冒烟慢的原因：astro dev 启动时整套内容（英文约 294 篇 + 中文约 279 篇）带 MathJax 全量渲染，换 SITE_BASE 会清空内容缓存，所以两种前缀加构建共渲染三遍；本地每遍约 70 秒，CI 约慢 6 倍（构建同步实测 6.5 分钟），上限已调到 1200 秒，CI 冒烟只测部署前缀（DEV_SMOKE_BASES）；ef44696 的 CI 实测两种前缀共 1329 秒、构建 621 秒；同前缀重启也不复用缓存，缓存 .astro 无效
 - [2026-10-08] 公式里的文字：validate-translation 同时拒绝 \text{} 内的中文和英文散文，译文改用符号或把说明移到正文；“中文被压到亚像素”的原因是净化剥掉 <text> 的 font-size 与 scale(1,-1)，属性已恢复但未视觉验证，规则是否放宽待用户决定
@@ -28,10 +33,10 @@
 
 ## 上次会话
 <!-- 整块改写：分支、验证命令及实际结果、停在何处；任务细节只留一行指向证据目录。 -->
-- [2026-10-14] main（未推送，领先 origin 5 个提交）：上游 4de32f4 同步、显示公式、大纲、Makefile 之后，重新生成中文字体子集（补 235 缺字，加覆盖门禁），正文拉丁字体换 STIX Two Text、strong 650→600
-  test:unit 195 通过；build、check:licenses、check:public-release、check:static-site 通过；无头 Chrome 确认三份字体已加载、公式 ex/em 仍为 0.516、390 宽 9 篇无溢出，桌面、手机、暗色截图已看过
+- [2026-12-09] main（未提交）：对照保险库 site 同步样式——暗色打印白纸深字且插图不反色、正文 hr、首页目录列数（300px 2，1200 以下堆叠）、中文小标签 12px 无衬线、--body #2b2b28、主题跟随系统；另修行内公式基线（--mjx-va）与单独成段公式居中
+  test:unit 196、build、check:public-release、test:smoke（/algebrica-zh/）通过；验收记录与截图见 docs/qa/style-sync-acceptance.md
 
 ## 下次运行
 <!-- 整块改写：接下来的任务和优先级，含仍受阻的项。 -->
-- [2026-10-14] 待用户：确认后推送 main（触发 CI 与 Pages 部署）；是否照 tufte-reader 把正文改为 20px/1.75（会同比放大全部公式，加重手机 .table-1 裁切）；\text{} 内中文规则；sets-and-numbers 重定向
+- [2026-12-09] 待用户：审阅并提交本次样式改动，确认后推送 main（触发 CI 与 Pages 部署）；\text{} 内中文规则；sets-and-numbers 重定向
   沿用未决项：modulo-operator 等早期译文公式计数漂移（拓扑审计不过）；glossary 定“互素”但 integers 等 2 篇写“互质”；手机 .table-1 公式裁切；23 篇缺中文图谱；5 篇 source_absent 来源不明

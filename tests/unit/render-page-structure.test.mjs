@@ -79,8 +79,26 @@ $x + y$
 
     assert.match(
       html,
-      /<p class="standalone-math"><mjx-container class="MathJax" jax="SVG">/,
+      /<p class="standalone-math"><mjx-container class="MathJax" jax="SVG"[^>]*>/,
     );
+  });
+
+  it('copies each inline formula baseline shift onto its container for CSS alignment', async () => {
+    const html = await renderPageMarkdown(`## Formula
+
+Text $y^2$ and $$x$$ text.
+
+$$
+\\frac{a}{b}
+$$
+`);
+
+    const inline = [...html.matchAll(
+      /<mjx-container class="MathJax" jax="SVG" style="--mjx-va: ([-\d.]+ex)"><svg style="vertical-align: ([-\d.]+ex);/g,
+    )];
+    assert.ok(inline.length >= 1);
+    for (const [, shift, svgShift] of inline) assert.equal(shift, svgShift);
+    assert.doesNotMatch(html, /display="true"[^>]*--mjx-va/);
   });
 
   it('renders editorial supplements as semantic sidenotes', async () => {
