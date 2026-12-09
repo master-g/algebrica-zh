@@ -29,6 +29,18 @@ Second paragraph.
     );
   });
 
+  it('wraps prose before the first level-two heading in its own section', async () => {
+    const html = await renderPageMarkdown(`Lede paragraph.
+
+## Introduction
+
+First paragraph.
+`);
+
+    assert.match(html, /^<section class="article-section"><p>Lede paragraph\.<\/p>\s*<\/section>/);
+    assert.equal((html.match(/<section class="article-section">/g) || []).length, 2);
+  });
+
   it('keeps the trailing MathJax companion style outside the themed sections', async () => {
     const html = await renderPageMarkdown(`## Formula
 

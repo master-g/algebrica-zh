@@ -15,7 +15,7 @@
 - [2026-10-14] 字体按 tufte-reader 拆成拉丁 STIX Two Text + 中文 Noto Serif SC；STIX 用上游 WOFF2 原样分发、不子集：OFL 保留名是 TM Math，不禁止子集沿用原名，但 STIX Fonts 是 IEEE 商标，保守起见不修改；公式容器钉在 Noto 上，否则 ex 随拉丁字体变、公式整体缩小约 8%
 - [2026-10-14] 正文字号保持 17px/1.95，用户决定不照 tufte-reader 改 20px/1.75（会同比放大全部公式）
 - [2026-12-09] 行内公式外层是 overflow-x 滚动的 inline-block，滚动盒基线固定在底边，SVG 自带 vertical-align 失效（实测全部低 3.5–3.8px）；rehype-mark-standalone-math 把偏移抄到容器 --mjx-va，CSS 据此对齐，残差 ≤1px
-- [2026-12-09] 样式可参照 ~/Documents/ObsidianVaults/Main/site（2026-08-15 从本仓分出）；它的修复多为自身三栏、代码块、mermaid 而做，已搬打印、hr、目录列数、12px 标签、主题跟随系统；暂缓（本仓未触发）：strong/em 内公式、导语成节、菜单面板限高
+- [2026-12-09] 样式可参照 ~/Documents/ObsidianVaults/Main/site（2026-08-15 从本仓分出）；它的修复多为自身三栏、代码块、mermaid 而做，已搬打印、hr、目录列数、12px 标签、主题跟随系统、strong/em 内公式、导语成节、菜单面板限高；其余为对方自有功能，不适用
 - [2026-12-09] 字体覆盖门禁（visual-contracts）连 src 下注释里的汉字也扫，注释用了子集外的字会失败；改写注释即可，不必为注释扩子集
 - [2026-10-14] CI 冒烟曾在 2026-10-08 因 astro dev 堆内存耗尽失败（81d44d7 未部署）；加公式字形去重后 38510726341 通过，内容再增长若复发，给工作流加 NODE_OPTIONS=--max-old-space-size
 
@@ -33,10 +33,10 @@
 
 ## 上次会话
 <!-- 整块改写：分支、验证命令及实际结果、停在何处；任务细节只留一行指向证据目录。 -->
-- [2026-12-09] main（未提交）：对照保险库 site 同步样式——暗色打印白纸深字且插图不反色、正文 hr、首页目录列数（300px 2，1200 以下堆叠）、中文小标签 12px 无衬线、--body #2b2b28、主题跟随系统；另修行内公式基线（--mjx-va）与单独成段公式居中
-  test:unit 196、build、check:public-release、test:smoke（/algebrica-zh/）通过；验收记录与截图见 docs/qa/style-sync-acceptance.md
+- [2026-12-09] main：样式同步已推送 7c2b100（CI 48233154424 通过并部署）；之后补同步 strong/em 内公式、导语成节、菜单面板限高，未提交
+  test:unit 197、build --force 通过；验收记录见 docs/qa/style-sync-acceptance.md
 
 ## 下次运行
 <!-- 整块改写：接下来的任务和优先级，含仍受阻的项。 -->
-- [2026-12-09] 待用户：审阅并提交本次样式改动，确认后推送 main（触发 CI 与 Pages 部署）；\text{} 内中文规则；sets-and-numbers 重定向
+- [2026-12-09] 待用户：确认后提交并推送补同步的三项（推送触发 CI 与 Pages 部署）；\text{} 内中文规则；sets-and-numbers 重定向
   沿用未决项：modulo-operator 等早期译文公式计数漂移（拓扑审计不过）；glossary 定“互素”但 integers 等 2 篇写“互质”；手机 .table-1 公式裁切；23 篇缺中文图谱；5 篇 source_absent 来源不明

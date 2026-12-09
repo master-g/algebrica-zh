@@ -752,8 +752,7 @@ html[data-theme="black"] .article-section img {
 /* 行内公式可横向滚动，手机上容纳宽公式。滚动盒的基线固定在底边，SVG 自带的
    vertical-align 会失效；改由容器按 SVG 原来的下沉量（--mjx-va，见
    rehype-mark-standalone-math）对齐，SVG 改成块级，让容器底边正好是 SVG 底边。 */
-.article-section p > mjx-container:not([display="true"]),
-.article-section li > mjx-container:not([display="true"]) {
+.article-section :is(p, li, strong, em) > mjx-container:not([display="true"]) {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
@@ -761,8 +760,7 @@ html[data-theme="black"] .article-section img {
   vertical-align: var(--mjx-va, middle);
 }
 
-.article-section p > mjx-container:not([display="true"]) > svg,
-.article-section li > mjx-container:not([display="true"]) > svg {
+.article-section :is(p, li, strong, em) > mjx-container:not([display="true"]) > svg {
   display: block;
 }
 
@@ -1225,6 +1223,10 @@ mjx-container {
     top: calc(100% + 12px);
     right: 0;
     width: min(360px, calc(100vw - 32px));
+    /* 视口高度不足时面板在内部滚动，避免链接落到视口外。 */
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 4px;

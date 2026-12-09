@@ -44,6 +44,17 @@
 - [分类页（手机）](screenshots/style-sync-category-mobile.png)
 - [暗色主题打印](screenshots/style-sync-print-dark.png)
 
+## 补充：原暂缓的三项（同日）
+
+| 项目 | 测量 | 结果 |
+| --- | --- | --- |
+| 粗体内行内公式 | 现有内容 0 处；在页面里把公式移入 strong 测：inline-block，基线偏差 ≤0.51px；人为放宽到 80ex 后在 390 宽下可横向滚动，右缘对齐正文列，页面无溢出 | 通过 |
+| 导语成节 | 首个二级标题前的内容单独成节，MathJax 样式块不再打断分节；现有 300 篇产物无导语，分节结构不变；新增单测 | 通过 |
+| 菜单面板限高 | 390 × 844 竖屏面板底边 384，不滚动；844 × 390 横屏底边 372，面板内滚动（内容 317 / 可视 300） | 通过 |
+
+- `npm run test:unit` 197 通过；`npm run build -- --force` 通过
+- [菜单横屏](screenshots/style-sync-menu-landscape.png)
+
 ## 未覆盖边界
 
 - 未在真机与 Safari 上验证；移动端为 Chrome 设备模拟。

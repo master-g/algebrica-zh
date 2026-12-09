@@ -138,7 +138,7 @@ describe('public redesign visual contracts', () => {
     );
     assert.match(
       siteCss,
-      /\.article-section li > mjx-container:not\(\[display="true"\]\)\s*\{[^}]*display:\s*inline-block;[^}]*max-width:\s*100%;[^}]*overflow-x:\s*auto;/s,
+      /\.article-section :is\(p, li, strong, em\) > mjx-container:not\(\[display="true"\]\)\s*\{[^}]*display:\s*inline-block;[^}]*max-width:\s*100%;[^}]*overflow-x:\s*auto;/s,
     );
     assert.match(
       siteCss,
